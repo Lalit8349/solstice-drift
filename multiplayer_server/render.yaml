@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: solstice-drift-server
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: multiplayer_server
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 8765
+      - key: UDP_PORT
+        value: 8766
+    healthCheckPath: /

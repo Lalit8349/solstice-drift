@@ -1,0 +1,12 @@
+{
+  "name": "solstice-drift-multiplayer-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency 10-player cross-platform (PC, Mobile, WebGL) low-latency room server for Solstice Drift.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
