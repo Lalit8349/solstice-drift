@@ -18,7 +18,7 @@
         overflow-x: hidden;
       }
       #sd-topbar {
-        position: fixed;
+        position: sticky;
         top: 0;
         left: 0;
         right: 0;
@@ -115,11 +115,14 @@
         left: auto !important;
         top: auto !important;
         transform: none !important;
-        margin: 68px auto 24px auto;
+        margin: 18px auto 24px auto;
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: fit-content;
+        width: 100%;
+        max-width: 984px;
+        padding: 0 12px;
+        box-sizing: border-box;
       }
       #unity-container.unity-mobile {
         position: fixed !important;
@@ -135,6 +138,28 @@
         overflow: hidden;
         box-shadow: 0 14px 48px rgba(0, 0, 0, 0.65);
         border: 1px solid rgba(255, 255, 255, 0.1);
+        max-width: 100%;
+        aspect-ratio: 16 / 10;
+      }
+      #unity-canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+      }
+      #unity-footer {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 4px;
+        box-sizing: border-box;
+      }
+      #unity-logo-title-footer {
+        filter: invert(1) opacity(0.8);
+      }
+      #unity-build-title {
+        color: #dce3ee !important;
+        font-weight: 600;
       }
       @media (max-width: 720px) {
         #sd-topbar { padding: 6px 10px; gap: 6px; }
@@ -271,10 +296,25 @@
 
 
       } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
+        // Desktop style: Responsive 16:10 canvas container up to 960x600 that can go fullscreen:
         fullscreenContainer.style.width = "960px";
-        fullscreenContainer.style.height = "600px";
+        fullscreenContainer.style.height = "auto";
       }
+
+      // Keep mobile Unity container directly below the sticky header even if it wraps:
+      function sdSyncLayout() {
+        var bar = document.querySelector("#sd-topbar");
+        var container = document.querySelector("#unity-container");
+        if (!bar || !container) return;
+        if (container.className === "unity-mobile") {
+          var h = Math.ceil(bar.getBoundingClientRect().height);
+          container.style.top = h + "px";
+          container.style.height = "calc(100% - " + h + "px)";
+        }
+      }
+      window.addEventListener("resize", sdSyncLayout);
+      window.addEventListener("load", sdSyncLayout);
+      sdSyncLayout();
 
 
       var script = document.createElement("script");
